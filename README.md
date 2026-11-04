@@ -2,6 +2,8 @@
 
 # OpenSWE: Efficient SWE Environment Synthesis at Scale
 
+SII, SJTU,GAIR
+
 <div align="center">
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-1f6feb.svg)](https://github.com/GAIR-NLP/OpenSWE/blob/main/asset/paper.pdf)
