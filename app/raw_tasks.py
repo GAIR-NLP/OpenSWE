@@ -214,7 +214,9 @@ class RawGithubTask(RawTask):
         api_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}"
         comments_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}/comments"
 
-        issue_response = httpx.get(api_url)
+        headers = {"X-GitHub-Api-Version": "2026-03-10"}
+
+        issue_response = httpx.get(api_url, headers=headers)
 
         if issue_response.status_code != 200:
             raise RuntimeError(
@@ -227,7 +229,7 @@ class RawGithubTask(RawTask):
         body = issue_info["body"]
 
         if use_comments:
-            comments_response = httpx.get(comments_url)
+            comments_response = httpx.get(comments_url, headers=headers)
             if comments_response.status_code != 200:
                 raise RuntimeError(
                     f"Failed to fetch comments information: {comments_response.status_code}"
